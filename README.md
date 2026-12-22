@@ -71,10 +71,3 @@ best in the group; Microsoft has the strongest margins overall.
 - `data/all_companies_quarterly.csv` - extracted quarterly data, 198 rows.
 - `dbt/` - dbt project: staging, marts, schema documentation, tests.
 
-## How to run
-
-1. Run the extraction notebook to rebuild the CSV from SEC EDGAR.
-2. Load the CSV into BigQuery as `edgar_raw.company_quarterly`.
-3. Configure a dbt profile named `edgar_dbt` for BigQuery with target
-   dataset `edgar_analytics`. Credentials stay outside this repository.
-4. From `dbt/`, run `dbt build`.
