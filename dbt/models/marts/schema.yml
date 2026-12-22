@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_company
+    description: "One row per company in the EDGAR universe."
+    columns:
+      - name: ticker
+        description: "Stock ticker, primary key."
+        data_tests:
+          - unique
+          - not_null
+      - name: company_name
+        data_tests:
+          - not_null
+      - name: cik
+        description: "SEC Central Index Key used for EDGAR extraction."
+      - name: fiscal_year_end
+        description: "Fiscal year end. Calendars differ by company, so compare period_end_date, not fiscal quarter labels."
+
+  - name: fct_financials_quarterly
+    description: "One row per company per fiscal quarter. Free cash flow is operating cash flow minus capex. TTM metrics are null until four quarters exist. IBM does not report OperatingIncomeLoss, so its operating income and margin stay null."
+    columns:
+      - name: ticker
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ORCL', 'MSFT', 'CRM', 'IBM', 'ADBE']
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: ticker
+      - name: period_end_date
+        description: "Fiscal quarter end date. This is the alignment key across companies."
+        data_tests:
+          - not_null
+      - name: revenue_usd
+        data_tests:
+          - not_null
+      - name: net_margin
+        description: "Net income divided by revenue."
+      - name: revenue_growth_yoy
+        description: "Revenue versus the same quarter four quarters earlier."
+      - name: revenue_ttm_usd
+        description: "Trailing twelve months revenue, sum of the last four quarters."

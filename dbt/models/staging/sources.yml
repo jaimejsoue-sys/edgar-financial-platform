@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: edgar_raw
+    database: infra-inkwell-452402-j4
+    schema: edgar_raw
+    tables:
+      - name: company_quarterly
+        description: "Quarterly financials extracted from SEC EDGAR company facts."
